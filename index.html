@@ -1,0 +1,898 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>𝙀𝙓𝙋𝙇𝙊𝙍𝙀 𝘾𝙃𝙀𝘼𝙏𝙎 UPI Payments</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: #0a0a15;
+            min-height: 100vh;
+            overflow-x: hidden;
+            color: white;
+        }
+
+        /* Animated Background */
+        .bg-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: linear-gradient(135deg, #0a0a15 0%, #1a1a2e 50%, #16213e 100%);
+        }
+
+        .particles {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+        }
+
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: #f7931a;
+            border-radius: 50%;
+            opacity: 0.8;
+            animation: float 8s infinite linear;
+        }
+
+        .particle:nth-child(2n) {
+            background: #00d4ff;
+            animation-duration: 12s;
+        }
+
+        .particle:nth-child(3n) {
+            background: #ff6b35;
+            animation-duration: 10s;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Glowing orbs */
+        .orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(40px);
+            animation: orbit 20s infinite linear;
+        }
+
+        .orb-1 {
+            width: 200px;
+            height: 200px;
+            background: radial-gradient(circle, #f7931a, transparent);
+            top: 20%;
+            left: 10%;
+        }
+
+        .orb-2 {
+            width: 150px;
+            height: 150px;
+            background: radial-gradient(circle, #00d4ff, transparent);
+            top: 60%;
+            right: 15%;
+            animation-direction: reverse;
+            animation-duration: 25s;
+        }
+
+        @keyframes orbit {
+            0% { transform: rotate(0deg) translateX(50px) rotate(0deg); }
+            100% { transform: rotate(360deg) translateX(50px) rotate(-360deg); }
+        }
+
+        /* Main Container */
+        .payment-container {
+            position: relative;
+            z-index: 10;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .payment-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 32px;
+            padding: 50px;
+            max-width: 600px;
+            width: 100%;
+            box-shadow: 0 25px 80px rgba(0, 0, 0, 0.3);
+            animation: slideIn 1s ease-out;
+        }
+
+        @keyframes slideIn {
+            0% {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Header */
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .logo {
+    font-size: 3rem;
+    font-weight: 900;
+    background: linear-gradient(135deg, #f7931a, #00d4ff);
+    
+    /* Background clip for gradient text */
+    -webkit-background-clip: text;
+    background-clip: text; /* Standard property */
+    
+    /* Text fill transparency */
+    -webkit-text-fill-color: transparent;
+    color: transparent; /* Fallback for non-webkit */
+
+    margin-bottom: 15px;
+
+    /* Optional glowing animation */
+    animation: glow 2s ease-in-out infinite alternate;
+}
+
+        @keyframes glow {
+            0% { filter: drop-shadow(0 0 10px #f7931a); }
+            100% { filter: drop-shadow(0 0 30px #00d4ff); }
+        }
+
+        .subtitle {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+        }
+
+        /* Amount Section */
+        .amount-section {
+            margin-bottom: 40px;
+        }
+
+        .amount-display {
+            background: linear-gradient(135deg, rgba(247, 147, 26, 0.2), rgba(0, 212, 255, 0.2));
+            border: 2px solid rgba(247, 147, 26, 0.3);
+            border-radius: 20px;
+            padding: 25px;
+            text-align: center;
+            margin-bottom: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .amount-display::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(45deg, #f7931a, #00d4ff, #f7931a);
+            border-radius: 20px;
+            z-index: -1;
+            animation: borderGlow 3s linear infinite;
+        }
+
+        @keyframes borderGlow {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .amount-input {
+            background: transparent;
+            border: none;
+            color: white;
+            font-size: 2.5rem;
+            font-weight: bold;
+            text-align: center;
+            width: 100%;
+            outline: none;
+        }
+
+        .amount-input::placeholder {
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        /* Currency Switcher */
+        .currency-switcher {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .switch-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 10px;
+        }
+
+        .currency-label {
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: rgba(255, 255, 255, 0.5);
+            transition: all 0.3s ease;
+        }
+
+        .currency-label.active {
+            color: #f7931a;
+            text-shadow: 0 0 10px rgba(247, 147, 26, 0.5);
+        }
+
+        .switch {
+            width: 60px;
+            height: 30px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            position: relative;
+            cursor: pointer;
+            transition: all 0.4s ease;
+        }
+
+        .switch:hover {
+            border-color: #f7931a;
+            box-shadow: 0 0 20px rgba(247, 147, 26, 0.3);
+        }
+
+        .switch-slider {
+            width: 24px;
+            height: 24px;
+            background: linear-gradient(135deg, #f7931a, #00d4ff);
+            border-radius: 50%;
+            position: absolute;
+            top: 1px;
+            left: 1px;
+            transition: all 0.4s ease;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        .switch.active .switch-slider {
+            transform: translateX(30px);
+        }
+
+        .exchange-rate {
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        .converted-amount {
+            margin-top: 10px;
+            font-size: 1.2rem;
+            color: #00d4ff;
+            font-weight: 600;
+            opacity: 0;
+            transition: all 0.3s ease;
+        }
+
+        .converted-amount.show {
+            opacity: 1;
+        }
+        .quick-amounts {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 30px;
+        }
+
+        .quick-amount {
+            background: rgba(255, 255, 255, 0.1);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            padding: 12px 24px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .quick-amount::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        .quick-amount:hover::before {
+            left: 100%;
+        }
+
+        .quick-amount:hover {
+            border-color: #f7931a;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(247, 147, 26, 0.3);
+        }
+
+        /* Payment Methods */
+        .payment-methods {
+            margin-bottom: 40px;
+        }
+
+        .section-title {
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin-bottom: 25px;
+            text-align: center;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .payment-options {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .payment-method {
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 30px;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .payment-method::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+            transform: translateX(-100%);
+            transition: transform 0.6s;
+        }
+
+        .payment-method:hover::before {
+            transform: translateX(100%);
+        }
+
+        .payment-method:hover {
+            border-color: #f7931a;
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(247, 147, 26, 0.2);
+        }
+
+        .payment-method.selected {
+            border-color: #f7931a;
+            background: linear-gradient(135deg, rgba(247, 147, 26, 0.2), rgba(0, 212, 255, 0.1));
+            box-shadow: 0 0 30px rgba(247, 147, 26, 0.3);
+        }
+
+        .payment-icon {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .payment-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .payment-desc {
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 0.9rem;
+        }
+
+        /* UPI Details */
+        .upi-details {
+            background: rgba(0, 212, 255, 0.1);
+            border: 1px solid rgba(0, 212, 255, 0.3);
+            border-radius: 16px;
+            padding: 25px;
+            margin-top: 20px;
+            text-align: center;
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .upi-details.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            0% { opacity: 0; transform: translateY(20px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
+        .upi-id-container {
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 12px;
+            padding: 20px;
+            margin: 20px 0;
+            position: relative;
+        }
+
+        .upi-id {
+            font-family: 'Courier New', monospace;
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #00d4ff;
+            word-break: break-all;
+        }
+
+        .copy-btn {
+            background: linear-gradient(135deg, #00d4ff, #0099cc);
+            border: none;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 600;
+            margin-top: 15px;
+            transition: all 0.3s ease;
+        }
+
+        .copy-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0, 212, 255, 0.3);
+        }
+
+        /* Binance Details */
+        .binance-details {
+            background: rgba(247, 147, 26, 0.1);
+            border: 1px solid rgba(247, 147, 26, 0.3);
+            border-radius: 16px;
+            padding: 25px;
+            margin-top: 20px;
+            text-align: center;
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .binance-details.active {
+            display: block;
+        }
+
+        .wallet-address {
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 12px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .address-text {
+            font-family: 'Courier New', monospace;
+            font-size: 1rem;
+            color: #f7931a;
+            word-break: break-all;
+            font-weight: bold;
+        }
+
+        .crypto-info {
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 12px;
+            padding: 15px;
+            margin: 15px 0;
+            text-align: center;
+        }
+
+        .crypto-amount {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: #f7931a;
+            margin-bottom: 5px;
+        }
+
+        .crypto-note {
+            font-size: 0.8rem;
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        .network-info {
+            margin-top: 15px;
+            font-size: 0.85rem;
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .network-info p {
+            margin: 3px 0;
+        }
+
+        /* Pay Button */
+        .pay-button {
+            width: 100%;
+            background: linear-gradient(135deg, #f7931a, #00d4ff);
+            border: none;
+            color: white;
+            padding: 20px;
+            border-radius: 25px;
+            font-size: 1.3rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            margin-top: 30px;
+        }
+
+        .pay-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: left 0.5s;
+        }
+
+        .pay-button:hover::before {
+            left: 100%;
+        }
+
+        .pay-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(247, 147, 26, 0.4);
+        }
+
+        .pay-button:active {
+            transform: translateY(0);
+        }
+
+        /* Security Badge */
+        .security-badge {
+            text-align: center;
+            margin-top: 25px;
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .payment-card {
+                padding: 30px 20px;
+                margin: 10px;
+            }
+            
+            .payment-options {
+                grid-template-columns: 1fr;
+            }
+            
+            .logo {
+                font-size: 2.5rem;
+            }
+            
+            .amount-input {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-container">
+        <div class="particles" id="particles"></div>
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+    </div>
+
+    <div class="payment-container">
+        <div class="payment-card">
+            <div class="header">
+                <div class="logo">💎 𝙀𝙓𝙋𝙇𝙊𝙍𝙀 𝘾𝙃𝙀𝘼𝙏𝙎</div>
+                <div class="subtitle">UPI Payment</div>
+            </div>
+
+            <div class="amount-section">
+                <div class="currency-switcher">
+                    <div class="switch-container">
+                        <span class="currency-label active" id="inrLabel">₹ INR</span>
+                        <div class="switch" onclick="toggleCurrency()">
+                            <div class="switch-slider" id="switchSlider"></div>
+                        </div>
+                        <span class="currency-label" id="usdLabel">$ USD</span>
+                    </div>
+                    <div class="exchange-rate" id="exchangeRate">1 USD = ₹86.39</div>
+                </div>
+
+                <div class="amount-display">
+                    <input type="text" class="amount-input" placeholder="₹ Enter Amount" id="amountInput">
+                    <div class="converted-amount" id="convertedAmount"></div>
+                </div>
+                
+                <div class="quick-amounts" id="quickAmounts">
+                    <div class="quick-amount" onclick="setAmount(500)">₹500</div>
+                    <div class="quick-amount" onclick="setAmount(1000)">₹1000</div>
+                    <div class="quick-amount" onclick="setAmount(2500)">₹2500</div>
+                    <div class="quick-amount" onclick="setAmount(5000)">₹5000</div>
+                </div>
+            </div>
+
+            <div class="payment-methods">
+                <div class="section-title">Select Payment Method</div>
+                <div class="payment-options">
+                    <div class="payment-method" onclick="selectPayment('upi')">
+                        <span class="payment-icon">📱</span>
+                        <div class="payment-title">UPI Payment</div>
+                        <div class="payment-desc">Pay instantly via UPI</div>
+                    </div>
+                    
+                    <div class="payment-method" onclick="selectPayment('binance')">
+                        <span class="payment-icon">₿</span>
+                        <div class="payment-title">Binance Crypto</div>
+                        <div class="payment-desc">Pay with cryptocurrency</div>
+                    </div>
+                </div>
+
+              <!-- UPI Details -->
+                          <div class="upi-details" id="upiDetails">
+                              <h3>🔵 UPI Payment Details</h3>
+                              <div class="upi-id-container">
+                                  <div class="upi-id">shantanuhere@fam</div>
+                                  <button class="copy-btn" onclick="copyText('shantanuhere@fam')">📋 Copy UPI ID</button>
+                              </div>
+                               <a href="https://imgbb.com/"><img src="https://i.ibb.co/B5ffJgn1/upilinux.jpg" alt="upilinux"style="max-width: 200px; margin: 20px auto; display: block; border-radius: 16px; box-shadow: 0 0 20px rgba(255,255,255,0.6);">
+                              <p>Scan QR with any UPI app</p>
+                          </div>
+
+               <!-- Binance Details -->
+                          <div class="binance-details" id="binanceDetails">
+                              <h3>₿ Binance UNDER Maintenance</h3>
+                              <div class="crypto-info">
+                                  <div class="crypto-amount" id="cryptoAmount"></div>
+                                  <div class="crypto-note"></div>
+                              </div>
+                              <div class="wallet-address">
+                                  <div class="address-text"></div>
+                                  <button class="copy-btn" onclick="copyText('')">📋 Copy Address</button>
+                              </div>
+                              <a href=""><img src="" alt="qrbinance" style="max-width: 200px; margin: 20px auto; display: block; border-radius: 16px; box-shadow: 0 0 20px rgba(255,255,255,0.6);">
+                              <p>Binance UNDER Maintenance</p>
+                              <p>Binance UNDER Maintenance</p>
+                              <p style="color: #f7931a; margin-top: 10px;">⚠️ Binance UNDER Maintenance</p>
+                              <div class="network-info">
+                                  <p>Binance UNDER Maintenance</p>
+                     <p>Binance UNDER Maintenance</p>
+                 </div>
+             </div>
+            </div>
+
+            <button class="pay-button" onclick="processPayment()">
+                💳 Pay Now
+            </button>
+
+            <div class="security-badge">
+                🔒 Secured with 256-bit SSL encryption
+            </div>
+        </div>
+    </div>
+
+    <script>
+    let selectedMethod = '';
+    let currentAmount = 0;
+    let currentCurrency = 'INR';
+    const exchangeRate = 83.50; // 1 USD = 83.50 INR
+    const btcPrice = 43000; // 1 BTC = $43000
+
+    function createParticles() {
+        const particlesContainer = document.getElementById('particles');
+        for (let i = 0; i < 50; i++) {
+            const particle = document.createElement('div');
+            particle.className = 'particle';
+            particle.style.left = Math.random() * 100 + '%';
+            particle.style.animationDelay = Math.random() * 8 + 's';
+            particle.style.animationDuration = (Math.random() * 10 + 8) + 's';
+            particlesContainer.appendChild(particle);
+        }
+    }
+
+    function toggleCurrency() {
+        const switchElement = document.querySelector('.switch');
+        const inrLabel = document.getElementById('inrLabel');
+        const usdLabel = document.getElementById('usdLabel');
+        const amountInput = document.getElementById('amountInput');
+        const quickAmounts = document.getElementById('quickAmounts');
+
+        if (currentCurrency === 'INR') {
+            currentCurrency = 'USD';
+            switchElement.classList.add('active');
+            inrLabel.classList.remove('active');
+            usdLabel.classList.add('active');
+            amountInput.placeholder = '$ Enter Amount';
+            quickAmounts.innerHTML = `
+                <div class="quick-amount" onclick="setAmount(6)">$6</div>
+                <div class="quick-amount" onclick="setAmount(12)">$12</div>
+                <div class="quick-amount" onclick="setAmount(30)">$30</div>
+                <div class="quick-amount" onclick="setAmount(60)">$60</div>
+            `;
+        } else {
+            currentCurrency = 'INR';
+            switchElement.classList.remove('active');
+            usdLabel.classList.remove('active');
+            inrLabel.classList.add('active');
+            amountInput.placeholder = '₹ Enter Amount';
+            quickAmounts.innerHTML = `
+                <div class="quick-amount" onclick="setAmount(500)">₹500</div>
+                <div class="quick-amount" onclick="setAmount(1000)">₹1000</div>
+                <div class="quick-amount" onclick="setAmount(2500)">₹2500</div>
+                <div class="quick-amount" onclick="setAmount(5000)">₹5000</div>
+            `;
+        }
+
+        amountInput.value = '';
+        updateConversion();
+    }
+
+    function setAmount(amount) {
+        const symbol = currentCurrency === 'INR' ? '₹' : '$';
+        document.getElementById('amountInput').value = symbol + amount;
+        currentAmount = amount;
+        updateConversion();
+        updateCryptoAmount();
+    }
+
+    function updateConversion() {
+        const amountInput = document.getElementById('amountInput');
+        const convertedAmount = document.getElementById('convertedAmount');
+        const value = parseFloat(amountInput.value.replace(/[₹$]/g, ''));
+
+        if (value && value > 0) {
+            let converted;
+            if (currentCurrency === 'INR') {
+                converted = (value / exchangeRate).toFixed(2);
+                convertedAmount.textContent = `≈ ${converted} USD`;
+            } else {
+                converted = (value * exchangeRate).toFixed(2);
+                convertedAmount.textContent = `≈ ₹${converted} INR`;
+            }
+            convertedAmount.classList.add('show');
+            currentAmount = value;
+        } else {
+            convertedAmount.classList.remove('show');
+            currentAmount = 0;
+        }
+
+        updateCryptoAmount();
+    }
+
+    function updateCryptoAmount() {
+        const cryptoAmount = document.getElementById('cryptoAmount');
+        if (currentAmount > 0 && selectedMethod === 'binance') {
+            let usdAmount = currentCurrency === 'INR' ? currentAmount / exchangeRate : currentAmount;
+            let btcAmount = (usdAmount / btcPrice).toFixed(8);
+            cryptoAmount.textContent = `≈ ${btcAmount} BTC`;
+        }
+    }
+
+    function selectPayment(method) {
+        document.querySelectorAll('.payment-method').forEach(el => {
+            el.classList.remove('selected');
+        });
+
+        document.getElementById('upiDetails').classList.remove('active');
+        document.getElementById('binanceDetails').classList.remove('active');
+
+        event.target.closest('.payment-method').classList.add('selected');
+        selectedMethod = method;
+
+        if (method === 'upi') {
+            document.getElementById('upiDetails').classList.add('active');
+        } else if (method === 'binance') {
+            document.getElementById('binanceDetails').classList.add('active');
+            updateCryptoAmount();
+        }
+    }
+
+    function copyText(text) {
+        navigator.clipboard.writeText(text).then(() => {
+            event.target.innerHTML = '✅ Copied!';
+            event.target.style.background = '#28a745';
+            setTimeout(() => {
+                event.target.innerHTML = '📋 Copy';
+                event.target.style.background = '';
+            }, 2000);
+        });
+    }
+
+    function processPayment() {
+        const amountInput = document.getElementById('amountInput');
+        const amount = amountInput.value;
+
+        if (!amount || amount === '₹ Enter Amount' || amount === '$ Enter Amount') {
+            alert('❌ Please enter an amount');
+            return;
+        }
+
+        if (!selectedMethod) {
+            alert('❌ Please select a payment method');
+            return;
+        }
+
+        const btn = document.querySelector('.pay-button');
+        btn.innerHTML = '⏳ Processing Payment...';
+        btn.disabled = true;
+        btn.style.opacity = '0.7';
+
+        setTimeout(() => {
+            const currencyText = currentCurrency === 'INR' ? 'INR' : 'USD';
+            alert(`🎉 Payment of ${amount} ${currencyText} via ${selectedMethod.toUpperCase()} initiated successfully! SEND SCREENSHOT IN DISCORD SERVER`);
+
+            btn.innerHTML = '💳 Pay Now';
+            btn.disabled = false;
+            btn.style.opacity = '1';
+
+            if (selectedMethod === 'upi') {
+                let inrAmount = currentCurrency === 'USD' ? (currentAmount * exchangeRate) : currentAmount;
+                window.open(`upi://pay?pa=your-upi@paytm&am=${inrAmount}&cu=INR&tn=Payment`);
+            } else if (selectedMethod === 'binance') {
+                alert('💰 Please send crypto to the provided wallet address');
+            }
+        }, 2500);
+    }
+
+    window.addEventListener('load', () => {
+        createParticles();
+    });
+
+    document.addEventListener('DOMContentLoaded', function () {
+        const amountInput = document.getElementById('amountInput');
+        amountInput.addEventListener('input', updateConversion);
+    });
+
+    setInterval(createParticles, 10000);
+</script>
+
+        // Initialize particles on load
+        window.addEventListener('load', () => {
+            createParticles();
+        });
+
+        // Add conversion update on input
+        document.addEventListener('DOMContentLoaded', function() {
+            const amountInput = document.getElementById('amountInput');
+            amountInput.addEventListener('input', updateConversion);
+        });
+
+        // Add more particles periodically
+        setInterval(createParticles, 10000);
+    </script>
+</body>
+</html>
